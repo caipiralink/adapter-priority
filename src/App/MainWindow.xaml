@@ -1,0 +1,110 @@
+<Window
+    x:Class="AdapterPriority.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AdapterPriority.App"
+    Title="Adapter Priority Manager">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Tall (48px) custom title bar drag region, matching WinUI 3 apps like Settings.
+             LeftPaddingColumn/RightPaddingColumn widths are populated at runtime from
+             AppWindow.TitleBar.LeftInset/RightInset (scaled), and the aboutButton's rect is
+             registered with InputNonClientPointerSource as a Passthrough region so clicks
+             reach it despite sitting inside the drag surface. -->
+        <Grid x:Name="appTitleBar" Grid.Row="0" Height="48">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftPaddingColumn" Width="0"/>
+                <ColumnDefinition x:Name="TitleColumn" Width="Auto"/>
+                <ColumnDefinition x:Name="DragColumn" Width="*"/>
+                <ColumnDefinition x:Name="AboutColumn" Width="Auto"/>
+                <ColumnDefinition x:Name="RightPaddingColumn" Width="0"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="1"
+                       Text="Adapter Priority Manager"
+                       VerticalAlignment="Center"
+                       Margin="16,0,0,0"
+                       Style="{StaticResource CaptionTextBlockStyle}"/>
+
+            <Button x:Name="aboutButton"
+                    Grid.Column="3"
+                    VerticalAlignment="Center"
+                    Width="40" Height="36"
+                    Margin="0,0,4,0"
+                    Padding="0"
+                    Style="{StaticResource SubtleButtonStyle}"
+                    ToolTipService.ToolTip="About">
+                <FontIcon Glyph="&#xE946;" FontSize="14"/>
+            </Button>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1">
+            <Grid Padding="28,8,28,24" RowSpacing="14">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Network Adapter Priority"
+                           FontSize="28" FontWeight="SemiBold"/>
+
+                <TextBlock Grid.Row="1"
+                           Text="Route all traffic through a preferred adapter."
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           TextWrapping="Wrap"/>
+
+                <Border Grid.Row="2" CornerRadius="8" Padding="16,12,16,12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="unlockButton" Content="Elevate"
+                                Style="{StaticResource AccentButtonStyle}"/>
+                        <Button x:Name="refreshButton" Content="Refresh"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="3" CornerRadius="8" Padding="16,12,16,12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1">
+                    <Grid RowSpacing="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Adapters" FontSize="18" FontWeight="SemiBold"/>
+                        <ListView x:Name="adaptersList" Grid.Row="1" SelectionMode="Single"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="4" CornerRadius="8" Padding="16,12,16,12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="preferButton" Content="Prefer"
+                                Style="{StaticResource AccentButtonStyle}"
+                                IsEnabled="False"/>
+                        <Button x:Name="autoButton" Content="Auto"
+                                IsEnabled="False"/>
+                    </StackPanel>
+                </Border>
+
+                <InfoBar x:Name="statusBar" Grid.Row="5"
+                         Title="Status" IsClosable="False" IsOpen="True"
+                         Severity="Informational" Message="Ready"/>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

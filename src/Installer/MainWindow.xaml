@@ -1,0 +1,53 @@
+<Window
+    x:Class="AdapterPriority.Setup.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AdapterPriority.Setup"
+    Title="Adapter Priority Installer">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="appTitleBar" VerticalAlignment="Stretch">
+            <TextBlock Text="Adapter Priority Installer"
+                       VerticalAlignment="Center" Margin="16,0,0,0"
+                       Style="{StaticResource CaptionTextBlockStyle}"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Padding="28,8,28,24" RowSpacing="14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Adapter Priority Manager"
+                       FontSize="28" FontWeight="SemiBold"/>
+
+            <TextBlock Grid.Row="1"
+                       Text="This installer deploys the app to Program Files and registers uninstall metadata."
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap"/>
+
+            <Border Grid.Row="2" CornerRadius="8" Padding="16,12,16,12"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="installButton" Content="Install"
+                            Style="{StaticResource AccentButtonStyle}"/>
+                    <Button x:Name="launchButton" Content="Launch App"
+                            IsEnabled="False"/>
+                </StackPanel>
+            </Border>
+
+            <InfoBar x:Name="statusBar" Grid.Row="3"
+                     Title="Status" IsClosable="False" IsOpen="True"
+                     Severity="Informational" Message="Ready."/>
+        </Grid>
+    </Grid>
+</Window>
