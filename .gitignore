@@ -1,0 +1,43 @@
+# Build outputs
+artifacts/
+build/
+build-*/
+
+# MSBuild / Visual Studio
+/.vs/
+**/obj/
+*.obj
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+*.tlog
+*.lastbuildstate
+*.log
+*.suo
+*.user
+*.ncb
+*.sdf
+*.opensdf
+*.cachefile
+*.VC.db
+*.VC.opendb
+
+# NuGet
+packages/
+
+# XAML / MIDL generated
+Generated Files/
+**/Project_h.h
+
+# App packaging
+**/AppPackages/
+**/BundleArtifacts/
+
+# VS Code
+.vscode/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
